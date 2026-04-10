@@ -21,13 +21,13 @@ function HabitsPage() {
   return (
     <>
       <AppHeader />
-      <main className="mx-auto w-full max-w-[1200px] px-5 pt-10 pb-24">
+      <main className="mx-auto w-full max-w-[1200px] px-6 pt-8 pb-24">
         {active.length === 0 ? (
-          <div className="animate-rise-in rounded-[22px] border border-white/[0.04] bg-[#101013] px-6 py-10 text-center text-[13px] text-zinc-500">
-            No habits yet. Tap the + button to create one.
+          <div className="animate-rise-in rounded-[14px] border border-[#1a1814] bg-[#111110] px-6 py-14 text-center font-mono text-[10px] tracking-[0.14em] text-[#615c52] uppercase">
+            No habits yet. Press + to begin.
           </div>
         ) : (
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-[10px] lg:grid-cols-2">
             {active.map((habit, i) => (
               <HabitCard key={habit.id} habit={habit} index={i} />
             ))}

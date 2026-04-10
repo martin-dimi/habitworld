@@ -3,18 +3,18 @@ import { useState } from 'react';
 import { api } from '../lib/api';
 
 const COLORS = [
-  '#22c55e',
-  '#14b8a6',
-  '#06b6d4',
-  '#3b82f6',
-  '#8b5cf6',
-  '#ec4899',
-  '#ef4444',
   '#f59e0b',
+  '#ef4444',
+  '#ec4899',
+  '#8b5cf6',
+  '#3b82f6',
+  '#06b6d4',
+  '#14b8a6',
+  '#22c55e',
 ];
 
 const FIELD =
-  'h-11 rounded-xl border border-white/[0.08] bg-white/[0.025] px-3.5 text-[14px] text-zinc-50 placeholder:text-zinc-600 outline-none transition-[background-color,border-color] duration-200 focus:border-white/[0.22] focus:bg-white/[0.04]';
+  'h-10 rounded-[9px] border border-[#1f1d18] bg-[#0d0c0b] px-[12px] text-[13px] text-[#f4efe2] placeholder:text-[#4d4a42] outline-none transition-colors duration-200 focus:border-[#3a3630] focus:bg-[#15130f]';
 
 type Props = { onDone: () => void };
 
@@ -22,7 +22,7 @@ export function CreateHabitForm({ onDone }: Props) {
   const qc = useQueryClient();
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
-  const [color, setColor] = useState<string>(COLORS[4]!);
+  const [color, setColor] = useState<string>(COLORS[3]!);
   const [icon, setIcon] = useState('');
 
   const create = useMutation({
@@ -45,20 +45,27 @@ export function CreateHabitForm({ onDone }: Props) {
         e.preventDefault();
         if (name.trim()) create.mutate();
       }}
-      className="animate-rise-in flex flex-col gap-3 rounded-[22px] border border-white/[0.04] bg-[#101013] px-[18px] py-[18px]"
+      className="animate-rise-in flex flex-col gap-[10px] rounded-[14px] border border-[#1a1814] bg-[#111110] p-[14px]"
     >
-      <div className="grid grid-cols-[auto_1fr] gap-3">
+      <div className="flex items-center gap-[10px]">
+        <span className="font-mono text-[10px] tracking-[0.14em] text-[#4d4a42] uppercase">
+          new habit
+        </span>
+        <div className="h-px flex-1 bg-[#1c1a16]" />
+      </div>
+
+      <div className="grid grid-cols-[auto_1fr] gap-[8px]">
         <input
           value={icon}
           onChange={(e) => setIcon(e.target.value)}
           placeholder="🌱"
           maxLength={2}
-          className={`${FIELD} !w-11 !px-0 text-center text-xl`}
+          className={`${FIELD} !w-10 !px-0 text-center text-lg`}
         />
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="New habit..."
+          placeholder="What do you want to become?"
           autoFocus
           className={FIELD}
         />
@@ -67,44 +74,40 @@ export function CreateHabitForm({ onDone }: Props) {
         value={description}
         onChange={(e) => setDescription(e.target.value)}
         placeholder="Description (optional)"
-        className={`${FIELD} !h-10 !text-[13px]`}
+        className={`${FIELD} !h-9 !text-[12px]`}
       />
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-        <div className="flex gap-2">
+      <div className="mt-[2px] flex flex-wrap items-center justify-between gap-3">
+        <div className="flex gap-[7px]">
           {COLORS.map((c) => (
             <button
               key={c}
               type="button"
               onClick={() => setColor(c)}
               aria-label={`Pick color ${c}`}
-              className="h-6 w-6 cursor-pointer rounded-full transition-[outline,box-shadow]"
+              className="h-[18px] w-[18px] cursor-pointer rounded-full transition-all"
               style={{
                 background: c,
-                outline: color === c ? '2px solid #fff' : '2px solid transparent',
+                outline: color === c ? '1.5px solid #f4efe2' : '1.5px solid transparent',
                 outlineOffset: 2,
-                boxShadow: color === c ? `0 0 16px ${c}a0` : 'none',
               }}
             />
           ))}
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={onDone}
-            className="cursor-pointer rounded-full px-4 py-2 text-[12px] font-medium text-zinc-500 transition-colors hover:text-zinc-200"
+            className="cursor-pointer font-mono text-[10px] tracking-[0.14em] text-[#615c52] uppercase transition-colors hover:text-[#a8a195]"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={!name.trim() || create.isPending}
-            className="cursor-pointer rounded-full px-4 py-2 text-[12px] font-semibold text-zinc-950 transition disabled:cursor-not-allowed disabled:opacity-40"
-            style={{
-              background: color,
-              boxShadow: `0 0 24px ${color}60, 0 2px 8px rgba(0,0,0,0.4)`,
-            }}
+            className="cursor-pointer rounded-full px-[14px] py-[7px] font-mono text-[10px] font-medium tracking-[0.14em] text-black uppercase transition-all disabled:cursor-not-allowed disabled:opacity-40"
+            style={{ background: color }}
           >
-            {create.isPending ? 'Creating…' : 'Create habit'}
+            {create.isPending ? 'Creating' : 'Create'}
           </button>
         </div>
       </div>

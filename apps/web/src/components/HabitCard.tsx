@@ -2,12 +2,24 @@ import type { Habit } from '@habitworld/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Check } from 'lucide-react';
 import { api } from '../lib/api';
-import { todayIso } from '../lib/date';
+import { isoDate, todayIso } from '../lib/date';
 import { completionsQuery } from '../lib/queries';
 import { ContributionGrid } from './ContributionGrid';
 
 type Props = { habit: Habit; index: number };
 type CompletionRow = { id: string; habitId: string; date: string };
+
+function computeStreak(dates: Set<string>): number {
+  let streak = 0;
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  if (!dates.has(isoDate(d))) d.setDate(d.getDate() - 1);
+  while (dates.has(isoDate(d))) {
+    streak++;
+    d.setDate(d.getDate() - 1);
+  }
+  return streak;
+}
 
 export function HabitCard({ habit, index }: Props) {
   const qc = useQueryClient();
@@ -15,6 +27,8 @@ export function HabitCard({ habit, index }: Props) {
   const today = todayIso();
   const done = new Set(completions?.map((c) => c.date) ?? []);
   const isDoneToday = done.has(today);
+  const streak = computeStreak(done);
+  const total = done.size;
 
   const toggleToday = useMutation({
     mutationFn: () => api.toggleCompletion(habit.id, today),
@@ -37,36 +51,44 @@ export function HabitCard({ habit, index }: Props) {
 
   return (
     <article
-      className="animate-rise-in rounded-[22px] border border-white/[0.04] bg-[#101013] px-[18px] pt-[18px] pb-4 transition-[background-color,border-color] duration-200 hover:border-white/[0.07] hover:bg-[#14141a]"
+      className="animate-rise-in rounded-[14px] border border-[#1a1814] bg-[#111110] px-[14px] pt-[12px] pb-[12px] transition-colors duration-200 hover:border-[#24211b]"
       style={
         {
           ['--habit-color' as string]: habit.color,
-          animationDelay: `${Math.min(index, 10) * 50}ms`,
+          animationDelay: `${Math.min(index, 10) * 55}ms`,
         } as React.CSSProperties
       }
     >
-      <header className="mb-4 flex items-center gap-3">
-        <div className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl border border-white/[0.06] bg-white/[0.04] text-[22px] leading-none">
+      <header className="mb-[10px] flex items-center gap-[10px]">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] border border-[#1f1d18] bg-[#0e0d0c] text-[16px] leading-none">
           {habit.icon ?? '·'}
         </div>
         <div className="min-w-0 flex-1">
-          <h2 className="truncate text-[15px] font-semibold leading-tight text-zinc-50">
+          <h2 className="truncate text-[14px] font-semibold leading-tight tracking-tight text-[#f4efe2]">
             {habit.name}
           </h2>
-          {habit.description && (
-            <p className="mt-0.5 line-clamp-1 text-[12.5px] text-zinc-500">
-              {habit.description}
-            </p>
-          )}
+          <p className="mt-[3px] truncate font-mono text-[9.5px] tracking-[0.08em] text-[#615c52] uppercase">
+            {streak > 0 ? `${streak}d streak` : 'no streak'}
+            <span className="mx-[6px] text-[#3d3a32]">·</span>
+            {total} total
+            {habit.description && (
+              <>
+                <span className="mx-[6px] text-[#3d3a32]">·</span>
+                <span className="normal-case tracking-normal text-[#615c52]">
+                  {habit.description}
+                </span>
+              </>
+            )}
+          </p>
         </div>
         <button
           type="button"
           onClick={() => toggleToday.mutate()}
           data-done={isDoneToday ? 'true' : 'false'}
           aria-label={isDoneToday ? 'Mark as not done today' : 'Mark as done today'}
-          className="flex h-[42px] w-[42px] shrink-0 cursor-pointer items-center justify-center rounded-xl border border-white/[0.07] bg-white/[0.04] text-white/30 transition-[background-color,color,border-color,transform,filter] duration-200 hover:border-white/[0.11] hover:bg-white/[0.07] hover:text-white/55 active:scale-[0.94] data-[done=true]:border-transparent data-[done=true]:bg-[var(--habit-color)] data-[done=true]:text-white data-[done=true]:hover:bg-[var(--habit-color)] data-[done=true]:hover:brightness-110"
+          className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[9px] border border-[#1f1d18] bg-transparent text-[#3d3a32] transition-all duration-200 hover:border-[#2d2a23] hover:text-[#8a8578] active:scale-95 data-[done=true]:border-transparent data-[done=true]:bg-[var(--habit-color)] data-[done=true]:text-black data-[done=true]:hover:brightness-110"
         >
-          <Check size={18} strokeWidth={3} />
+          <Check size={14} strokeWidth={3} />
         </button>
       </header>
       <ContributionGrid habitId={habit.id} />

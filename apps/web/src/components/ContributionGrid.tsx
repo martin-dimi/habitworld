@@ -3,7 +3,7 @@ import { api } from '../lib/api';
 import { buildCalendar } from '../lib/date';
 import { completionsQuery } from '../lib/queries';
 
-const WEEKS = 30;
+const WEEKS = 45;
 
 type CompletionRow = { id: string; habitId: string; date: string };
 type Props = { habitId: string };
@@ -33,7 +33,7 @@ export function ContributionGrid({ habitId }: Props) {
   const cells = buildCalendar(WEEKS).flat();
 
   return (
-    <div className="mx-auto grid w-full max-w-[440px] grid-flow-col grid-cols-[repeat(30,minmax(0,1fr))] grid-rows-[repeat(7,auto)] gap-[2px]">
+    <div className="grid w-full grid-flow-col grid-cols-[repeat(45,minmax(0,1fr))] grid-rows-[repeat(7,auto)] gap-[2px]">
       {cells.map((cell) => {
         const isDone = done.has(cell.date);
         return (
@@ -50,7 +50,7 @@ export function ContributionGrid({ habitId }: Props) {
               data-done={isDone ? 'true' : undefined}
               data-future={cell.isFuture ? 'true' : undefined}
               data-today={cell.isToday ? 'true' : undefined}
-              className="block h-full w-full rounded-[2.5px] bg-[color-mix(in_oklab,var(--habit-color)_22%,#000)] transition-[background-color,transform] duration-150 group-hover:scale-[1.3] group-disabled:scale-100 data-[done=true]:bg-[var(--habit-color)] data-[future=true]:bg-[color-mix(in_oklab,var(--habit-color)_7%,#000)] data-[today=true]:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.5)] data-[today=true]:data-[done=true]:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.85)]"
+              className="block h-full w-full rounded-[2px] bg-[color-mix(in_oklab,var(--habit-color)_16%,#0a0908)] transition-[background-color,transform] duration-150 group-hover:scale-[1.4] group-disabled:scale-100 data-[done=true]:bg-[var(--habit-color)] data-[future=true]:bg-[color-mix(in_oklab,var(--habit-color)_5%,#0a0908)] data-[today=true]:shadow-[inset_0_0_0_1px_rgba(244,239,226,0.6)] data-[today=true]:data-[done=true]:shadow-[inset_0_0_0_1px_rgba(10,9,8,0.7)]"
             />
           </button>
         );

@@ -75,7 +75,7 @@ async function main() {
 
     const days: string[] = [];
     let momentum = 0.5;
-    for (let i = 89; i >= 0; i--) {
+    for (let i = 314; i >= 0; i--) {
       const d = new Date();
       d.setDate(d.getDate() - i);
       d.setHours(0, 0, 0, 0);
@@ -92,7 +92,7 @@ async function main() {
     if (days.length) {
       await db.insert(completions).values(days.map((date) => ({ habitId: row.id, date })));
     }
-    console.log(`Seeded "${row.name}" with ${days.length}/90 completions`);
+    console.log(`Seeded "${row.name}" with ${days.length}/315 completions`);
   }
 }
 
