@@ -22,8 +22,7 @@ export const api = {
       method: 'PATCH',
       body: JSON.stringify(input),
     }),
-  deleteHabit: (id: string) =>
-    request<void>(`/habits/${id}`, { method: 'DELETE' }),
+  deleteHabit: (id: string) => request<void>(`/habits/${id}`, { method: 'DELETE' }),
   listCompletions: (habitId: string) =>
     request<Array<{ id: string; habitId: string; date: string }>>(
       `/completions?habitId=${habitId}`,

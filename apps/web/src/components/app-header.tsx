@@ -1,6 +1,6 @@
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
-import { CreateHabitForm } from './CreateHabitForm';
+import { CreateHabitForm } from './create-habit-form';
 
 const dayOfYear = () => {
   const now = new Date();

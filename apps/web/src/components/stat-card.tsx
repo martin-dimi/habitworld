@@ -1,3 +1,5 @@
+import { CARD_CLASSES, MONO_LABEL_CLASSES } from '../lib/ui';
+
 type Props = {
   label: string;
   value: number;
@@ -6,10 +8,8 @@ type Props = {
 
 export function StatCard({ label, value, unit }: Props) {
   return (
-    <div className="rounded-[14px] border border-[#1a1814] bg-[#111110] px-[16px] py-[14px]">
-      <p className="font-mono text-[9.5px] tracking-[0.14em] text-[#615c52] uppercase">
-        {label}
-      </p>
+    <div className={`${CARD_CLASSES} px-[16px] py-[14px]`}>
+      <p className={MONO_LABEL_CLASSES}>{label}</p>
       <p className="mt-[10px] font-serif text-[44px] leading-[0.9] italic text-[#f4efe2] tabular-nums">
         {value}
         {unit && (

@@ -18,9 +18,12 @@ export function computeLongestStreak(dates: Set<string>): number {
   let longest = 1;
   let current = 1;
   for (let i = 1; i < sorted.length; i++) {
-    const prev = new Date(sorted[i - 1]!);
-    const cur = new Date(sorted[i]!);
-    const diffDays = Math.round((cur.getTime() - prev.getTime()) / 86_400_000);
+    const prevStr = sorted[i - 1];
+    const curStr = sorted[i];
+    if (!prevStr || !curStr) continue;
+    const diffDays = Math.round(
+      (new Date(curStr).getTime() - new Date(prevStr).getTime()) / 86_400_000,
+    );
     if (diffDays === 1) {
       current++;
       longest = Math.max(longest, current);
@@ -57,7 +60,7 @@ export function monthlyBuckets(dates: Set<string>, months = 12): MonthBucket[] {
     }
     out.push({
       key: `${year}-${monthIdx}`,
-      label: MONTH_LABELS[monthIdx]!,
+      label: MONTH_LABELS[monthIdx] ?? '',
       count,
     });
   }

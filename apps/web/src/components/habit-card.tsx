@@ -1,47 +1,30 @@
 import type { Habit } from '@habitworld/shared';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { Check } from 'lucide-react';
-import { api } from '../lib/api';
 import { todayIso } from '../lib/date';
 import { computeStreak } from '../lib/habit-stats';
 import { completionsQuery } from '../lib/queries';
-import { ContributionGrid } from './ContributionGrid';
+import { CARD_CLASSES, CARD_HOVER_CLASSES } from '../lib/ui';
+import { useToggleCompletion } from '../lib/use-toggle-completion';
+import { ContributionGrid } from './contribution-grid';
+import { IconChip } from './icon-chip';
 
 type Props = { habit: Habit; index: number };
-type CompletionRow = { id: string; habitId: string; date: string };
 
 export function HabitCard({ habit, index }: Props) {
-  const qc = useQueryClient();
   const { data: completions } = useQuery(completionsQuery(habit.id));
+  const toggle = useToggleCompletion(habit.id);
+
   const today = todayIso();
   const done = new Set(completions?.map((c) => c.date) ?? []);
   const isDoneToday = done.has(today);
   const streak = computeStreak(done);
   const total = done.size;
 
-  const toggleToday = useMutation({
-    mutationFn: () => api.toggleCompletion(habit.id, today),
-    onMutate: async () => {
-      await qc.cancelQueries({ queryKey: ['completions', habit.id] });
-      const prev = qc.getQueryData<CompletionRow[]>(['completions', habit.id]);
-      qc.setQueryData<CompletionRow[]>(['completions', habit.id], (cur = []) => {
-        if (cur.find((c) => c.date === today)) {
-          return cur.filter((c) => c.date !== today);
-        }
-        return [...cur, { id: `tmp-${today}`, habitId: habit.id, date: today }];
-      });
-      return { prev };
-    },
-    onError: (_e, _v, ctx) => {
-      if (ctx?.prev) qc.setQueryData(['completions', habit.id], ctx.prev);
-    },
-    onSettled: () => qc.invalidateQueries({ queryKey: ['completions', habit.id] }),
-  });
-
   return (
     <article
-      className="group animate-rise-in relative rounded-[14px] border border-[#1a1814] bg-[#111110] px-[14px] pt-[12px] pb-[12px] transition-colors duration-200 hover:border-[#26231d]"
+      className={`${CARD_CLASSES} ${CARD_HOVER_CLASSES} group animate-rise-in relative px-[14px] pt-[12px] pb-[12px]`}
       style={
         {
           ['--habit-color' as string]: habit.color,
@@ -57,9 +40,7 @@ export function HabitCard({ habit, index }: Props) {
       />
 
       <header className="mb-[10px] flex items-center gap-[10px]">
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] border border-[#1f1d18] bg-[#0e0d0c] text-[16px] leading-none">
-          {habit.icon ?? '·'}
-        </div>
+        <IconChip icon={habit.icon} />
         <div className="min-w-0 flex-1">
           <h2 className="truncate text-[14px] font-semibold leading-tight tracking-tight text-[#f4efe2]">
             {habit.name}
@@ -83,7 +64,7 @@ export function HabitCard({ habit, index }: Props) {
           onClick={(e) => {
             e.stopPropagation();
             e.preventDefault();
-            toggleToday.mutate();
+            toggle.mutate(today);
           }}
           data-done={isDoneToday ? 'true' : 'false'}
           aria-label={isDoneToday ? 'Mark as not done today' : 'Mark as done today'}

@@ -2,9 +2,8 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { api } from '../lib/api';
 import { HABIT_COLORS } from '../lib/colors';
-
-const FIELD =
-  'h-10 rounded-[9px] border border-[#1f1d18] bg-[#0d0c0b] px-[12px] text-[13px] text-[#f4efe2] placeholder:text-[#4d4a42] outline-none transition-colors duration-200 focus:border-[#3a3630] focus:bg-[#15130f]';
+import { CARD_CLASSES, FIELD_CLASSES, MONO_LABEL_CLASSES } from '../lib/ui';
+import { ColorPicker } from './color-picker';
 
 type Props = { onDone: () => void };
 
@@ -35,12 +34,10 @@ export function CreateHabitForm({ onDone }: Props) {
         e.preventDefault();
         if (name.trim()) create.mutate();
       }}
-      className="animate-rise-in flex flex-col gap-[10px] rounded-[14px] border border-[#1a1814] bg-[#111110] p-[14px]"
+      className={`${CARD_CLASSES} animate-rise-in flex flex-col gap-[10px] p-[14px]`}
     >
       <div className="flex items-center gap-[10px]">
-        <span className="font-mono text-[10px] tracking-[0.14em] text-[#4d4a42] uppercase">
-          new habit
-        </span>
+        <span className={MONO_LABEL_CLASSES}>new habit</span>
         <div className="h-px flex-1 bg-[#1c1a16]" />
       </div>
 
@@ -50,39 +47,23 @@ export function CreateHabitForm({ onDone }: Props) {
           onChange={(e) => setIcon(e.target.value)}
           placeholder="🌱"
           maxLength={2}
-          className={`${FIELD} !w-10 !px-0 text-center text-lg`}
+          className={`${FIELD_CLASSES} !w-10 !px-0 text-center text-lg`}
         />
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="What do you want to become?"
-          autoFocus
-          className={FIELD}
+          className={FIELD_CLASSES}
         />
       </div>
       <input
         value={description}
         onChange={(e) => setDescription(e.target.value)}
         placeholder="Description (optional)"
-        className={`${FIELD} !h-9 !text-[12px]`}
+        className={`${FIELD_CLASSES} !h-9 !text-[12px]`}
       />
       <div className="mt-[2px] flex flex-wrap items-center justify-between gap-3">
-        <div className="flex gap-[7px]">
-          {HABIT_COLORS.map((c) => (
-            <button
-              key={c}
-              type="button"
-              onClick={() => setColor(c)}
-              aria-label={`Pick color ${c}`}
-              className="h-[18px] w-[18px] cursor-pointer rounded-full transition-all"
-              style={{
-                background: c,
-                outline: color === c ? '1.5px solid #f4efe2' : '1.5px solid transparent',
-                outlineOffset: 2,
-              }}
-            />
-          ))}
-        </div>
+        <ColorPicker value={color} onChange={setColor} />
         <div className="flex items-center gap-3">
           <button
             type="button"

@@ -4,10 +4,8 @@ import { useNavigate } from '@tanstack/react-router';
 import { Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { api } from '../lib/api';
-import { HABIT_COLORS } from '../lib/colors';
-
-const FIELD =
-  'h-10 rounded-[9px] border border-[#1f1d18] bg-[#0d0c0b] px-[12px] text-[13px] text-[#f4efe2] placeholder:text-[#4d4a42] outline-none transition-colors duration-200 focus:border-[#3a3630] focus:bg-[#15130f]';
+import { FIELD_CLASSES, MONO_LABEL_CLASSES } from '../lib/ui';
+import { ColorPicker } from './color-picker';
 
 type Props = { habit: Habit };
 
@@ -65,41 +63,24 @@ export function EditHabitForm({ habit }: Props) {
           onChange={(e) => setIcon(e.target.value)}
           maxLength={2}
           placeholder="·"
-          className={`${FIELD} !w-10 !px-0 text-center text-lg`}
+          className={`${FIELD_CLASSES} !w-10 !px-0 text-center text-lg`}
         />
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Habit name"
-          className={FIELD}
+          className={FIELD_CLASSES}
         />
       </div>
       <input
         value={description}
         onChange={(e) => setDescription(e.target.value)}
         placeholder="Description (optional)"
-        className={`${FIELD} !h-9 !text-[12px]`}
+        className={`${FIELD_CLASSES} !h-9 !text-[12px]`}
       />
       <div>
-        <p className="mb-[10px] font-mono text-[9.5px] tracking-[0.14em] text-[#615c52] uppercase">
-          color
-        </p>
-        <div className="flex flex-wrap gap-[10px]">
-          {HABIT_COLORS.map((c) => (
-            <button
-              key={c}
-              type="button"
-              onClick={() => setColor(c)}
-              aria-label={`Pick color ${c}`}
-              className="h-[22px] w-[22px] cursor-pointer rounded-full transition-all"
-              style={{
-                background: c,
-                outline: color === c ? '1.5px solid #f4efe2' : '1.5px solid transparent',
-                outlineOffset: 2,
-              }}
-            />
-          ))}
-        </div>
+        <p className={`mb-[10px] ${MONO_LABEL_CLASSES}`}>color</p>
+        <ColorPicker value={color} onChange={setColor} size={22} />
       </div>
       <div className="mt-[8px] flex items-center justify-between gap-3">
         <button

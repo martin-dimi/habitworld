@@ -45,33 +45,3 @@ export function buildCalendar(weeks = 17): CalendarCell[][] {
   }
   return columns;
 }
-
-const MONTH_LABELS = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
-];
-
-export function monthMarkers(
-  columns: CalendarCell[][],
-): Array<{ col: number; label: string }> {
-  const out: Array<{ col: number; label: string }> = [];
-  let lastMonth = -1;
-  columns.forEach((col, i) => {
-    const hit = col.find((c) => c.dayOfMonth <= 7 && !c.isFuture);
-    if (hit && hit.monthIndex !== lastMonth) {
-      out.push({ col: i, label: MONTH_LABELS[hit.monthIndex]! });
-      lastMonth = hit.monthIndex;
-    }
-  });
-  return out;
-}

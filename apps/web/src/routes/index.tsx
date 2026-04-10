@@ -1,8 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
-import { AppHeader } from '../components/AppHeader';
-import { HabitCard } from '../components/HabitCard';
+import { AppHeader } from '../components/app-header';
+import { HabitCard } from '../components/habit-card';
 import { completionsQuery, habitsQuery } from '../lib/queries';
+import { CARD_CLASSES, MONO_LABEL_CLASSES } from '../lib/ui';
 
 export const Route = createFileRoute('/')({
   component: HabitsPage,
@@ -23,11 +24,13 @@ function HabitsPage() {
       <AppHeader />
       <main className="mx-auto w-full max-w-[1200px] px-6 pt-8 pb-24">
         {active.length === 0 ? (
-          <div className="animate-rise-in rounded-[14px] border border-[#1a1814] bg-[#111110] px-6 py-14 text-center font-mono text-[10px] tracking-[0.14em] text-[#615c52] uppercase">
+          <div
+            className={`${CARD_CLASSES} ${MONO_LABEL_CLASSES} animate-rise-in px-6 py-14 text-center`}
+          >
             No habits yet. Press + to begin.
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-[10px] lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-[12px] lg:grid-cols-2">
             {active.map((habit, i) => (
               <HabitCard key={habit.id} habit={habit} index={i} />
             ))}
