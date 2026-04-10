@@ -9,13 +9,68 @@
 }
 
 @theme inline {
+  /* Typography */
   --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
+  /* Base */
   --color-background: #0a0908;
   --color-foreground: #f4efe2;
 
+  /* Card surfaces */
+  --color-card: #111110;
+  --color-card-foreground: #f4efe2;
+  --color-card-hover: #14120e;
+
+  --color-popover: #111110;
+  --color-popover-foreground: #f4efe2;
+
+  /* Deeper surface for inputs and icon chips */
+  --color-inset: #0d0c0b;
+  --color-inset-focus: #15130f;
+
+  /* Primary = cream (inverted for dark theme) */
+  --color-primary: #f4efe2;
+  --color-primary-foreground: #0a0908;
+
+  /* Secondary = subtle warm dark */
+  --color-secondary: #1a1814;
+  --color-secondary-foreground: #f4efe2;
+
+  /* Muted surface + text */
+  --color-muted: #1a1814;
+  --color-muted-foreground: #8a8578;
+
+  /* Accent = hover surface */
+  --color-accent: #1f1d18;
+  --color-accent-foreground: #f4efe2;
+
+  /* Destructive */
+  --color-destructive: #c4454b;
+  --color-destructive-foreground: #0a0908;
+
+  /* Chrome */
+  --color-border: #1a1814;
+  --color-input: #1f1d18;
+  --color-ring: #3a3630;
+
+  /* Warm ink scale for editorial typography */
+  --color-ink-dim: #d4d4d8;
+  --color-ink-muted: #a8a195;
+  --color-ink-subtle: #615c52;
+  --color-ink-faint: #4d4a42;
+  --color-ink-ghost: #3d3a32;
+
+  /* Radius (shadcn convention, driven by --radius) */
+  --radius: 0.625rem;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  /* Animations */
   --animate-rise-in: rise-in 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
 
   @keyframes rise-in {
@@ -34,12 +89,12 @@ html,
 body,
 #app {
   min-height: 100%;
-  background: #0a0908;
+  background: var(--color-background);
 }
 
 body {
   margin: 0;
-  color: #f4efe2;
+  color: var(--color-foreground);
   font-family: var(--font-sans);
   letter-spacing: -0.005em;
   -webkit-font-smoothing: antialiased;
@@ -48,6 +103,6 @@ body {
 }
 
 ::selection {
-  background: rgba(244, 239, 226, 0.18);
-  color: #f4efe2;
+  background: rgba(167, 139, 250, 0.35);
+  color: #fff;
 }

@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { getWelcomeMessage } from '../lib/welcomes';
+import { Kicker } from './ui/kicker';
 
 const dayOfYear = () => {
   const now = new Date();
@@ -28,17 +29,17 @@ export function AppHeader() {
           <Link
             to="/"
             aria-label="HabitWorld home"
-            className="block font-serif text-[60px] leading-[0.88] italic tracking-[-0.01em] text-[#f4efe2] transition-colors hover:text-white sm:text-[76px]"
+            className="block font-serif text-6xl leading-[0.88] italic tracking-[-0.01em] text-foreground transition-colors hover:text-white sm:text-7xl"
           >
             habit<span className="text-violet-400">world</span>
           </Link>
-          <p className="mt-5 font-mono text-[10px] tracking-[0.14em] text-[#615c52] uppercase">
+          <Kicker className="mt-5 block">
             {shortDate()} · day {doy} / {totalDays()}
-          </p>
+          </Kicker>
         </div>
 
         <blockquote className="max-w-[340px] sm:text-right">
-          <p className="font-serif text-[22px] leading-[1.25] italic text-[#a8a195] sm:text-[24px]">
+          <p className="font-serif text-[22px] leading-[1.25] italic text-ink-muted sm:text-2xl">
             “{message}”
           </p>
         </blockquote>

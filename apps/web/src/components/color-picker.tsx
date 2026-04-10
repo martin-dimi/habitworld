@@ -8,7 +8,7 @@ type Props = {
 
 export function ColorPicker({ value, onChange, size = 18 }: Props) {
   return (
-    <div className="flex flex-wrap gap-[8px]">
+    <div className="flex flex-wrap gap-2">
       {HABIT_COLORS.map((c) => (
         <button
           key={c}
@@ -20,7 +20,8 @@ export function ColorPicker({ value, onChange, size = 18 }: Props) {
             width: size,
             height: size,
             background: c,
-            outline: value === c ? '1.5px solid #f4efe2' : '1.5px solid transparent',
+            outline:
+              value === c ? '1.5px solid var(--color-foreground)' : '1.5px solid transparent',
             outlineOffset: 2,
           }}
         />

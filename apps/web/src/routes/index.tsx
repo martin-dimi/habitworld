@@ -3,8 +3,10 @@ import { createFileRoute } from '@tanstack/react-router';
 import { useState } from 'react';
 import { CreateHabitForm } from '../components/create-habit-form';
 import { HabitCard } from '../components/habit-card';
+import { Button } from '../components/ui/button';
+import { Card } from '../components/ui/card';
+import { Kicker } from '../components/ui/kicker';
 import { completionsQuery, habitsQuery } from '../lib/queries';
-import { CARD_CLASSES, MONO_LABEL_CLASSES } from '../lib/ui';
 
 export const Route = createFileRoute('/')({
   component: HabitsPage,
@@ -23,31 +25,24 @@ function HabitsPage() {
 
   return (
     <main className="mx-auto w-full max-w-[1200px] px-6 pb-24">
-      <div className="mb-[12px] flex items-center justify-end">
-        <button
-          type="button"
-          onClick={() => setCreating((v) => !v)}
-          aria-expanded={creating}
-          className={`cursor-pointer ${MONO_LABEL_CLASSES} transition-colors hover:text-[#f4efe2]`}
-        >
+      <div className="mb-3 flex items-center justify-end">
+        <Button variant="ghost" onClick={() => setCreating((v) => !v)} aria-expanded={creating}>
           {creating ? '× cancel' : '+ new habit'}
-        </button>
+        </Button>
       </div>
 
       {creating && (
-        <div className="mb-[12px]">
+        <div className="mb-3">
           <CreateHabitForm onDone={() => setCreating(false)} />
         </div>
       )}
 
       {active.length === 0 ? (
-        <div
-          className={`${CARD_CLASSES} ${MONO_LABEL_CLASSES} animate-rise-in px-6 py-14 text-center`}
-        >
-          No habits yet. Press + new habit to begin.
-        </div>
+        <Card className="animate-rise-in px-6 py-14 text-center">
+          <Kicker>no habits yet. press + new habit to begin.</Kicker>
+        </Card>
       ) : (
-        <div className="grid grid-cols-1 gap-[12px] lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           {active.map((habit, i) => (
             <HabitCard key={habit.id} habit={habit} index={i} />
           ))}

@@ -4,8 +4,10 @@ import { useNavigate } from '@tanstack/react-router';
 import { Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { api } from '../lib/api';
-import { FIELD_CLASSES, MONO_LABEL_CLASSES } from '../lib/ui';
 import { ColorPicker } from './color-picker';
+import { Button } from './ui/button';
+import { Input } from './ui/input';
+import { Kicker } from './ui/kicker';
 
 type Props = { habit: Habit };
 
@@ -56,35 +58,30 @@ export function EditHabitForm({ habit }: Props) {
     (icon.trim() || null) !== habit.icon;
 
   return (
-    <div className="flex flex-col gap-[12px]">
-      <div className="grid grid-cols-[auto_1fr] gap-[8px]">
-        <input
+    <div className="flex flex-col gap-3">
+      <div className="grid grid-cols-[auto_1fr] gap-2">
+        <Input
           value={icon}
           onChange={(e) => setIcon(e.target.value)}
           maxLength={2}
           placeholder="·"
-          className={`${FIELD_CLASSES} !w-10 !px-0 text-center text-lg`}
+          className="w-10 px-0 text-center text-lg"
         />
-        <input
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="Habit name"
-          className={FIELD_CLASSES}
-        />
+        <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Habit name" />
       </div>
-      <input
+      <Input
         value={description}
         onChange={(e) => setDescription(e.target.value)}
         placeholder="Description (optional)"
-        className={`${FIELD_CLASSES} !h-9 !text-[12px]`}
+        className="h-9 text-xs"
       />
       <div>
-        <p className={`mb-[10px] ${MONO_LABEL_CLASSES}`}>color</p>
+        <Kicker className="mb-2.5 block">color</Kicker>
         <ColorPicker value={color} onChange={setColor} size={22} />
       </div>
-      <div className="mt-[8px] flex items-center justify-between gap-3">
-        <button
-          type="button"
+      <div className="mt-2 flex items-center justify-between gap-3">
+        <Button
+          variant="destructive"
           onClick={() => {
             if (confirmDelete) {
               remove.mutate();
@@ -93,23 +90,22 @@ export function EditHabitForm({ habit }: Props) {
               setTimeout(() => setConfirmDelete(false), 3000);
             }
           }}
-          className="flex cursor-pointer items-center gap-[6px] rounded-full border border-[#3a2020] bg-transparent px-[12px] py-[7px] font-mono text-[10px] tracking-[0.14em] text-[#c4454b] uppercase transition-colors hover:border-[#5a3030] hover:bg-[#2a1012] hover:text-[#e66a70]"
         >
           <Trash2 size={11} strokeWidth={2} />
           {confirmDelete ? 'confirm delete' : 'delete habit'}
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
+          variant="default"
           onClick={() => update.mutate()}
           disabled={!changed || update.isPending}
-          className="cursor-pointer rounded-full px-[16px] py-[7px] font-mono text-[10px] font-medium tracking-[0.14em] uppercase transition-all disabled:cursor-not-allowed disabled:opacity-40"
-          style={{
-            background: changed ? color : '#1a1814',
-            color: changed ? '#000' : '#615c52',
-          }}
+          style={
+            changed
+              ? { background: color, color: '#000' }
+              : { background: 'var(--color-muted)', color: 'var(--color-ink-subtle)' }
+          }
         >
           {update.isPending ? 'saving' : 'save'}
-        </button>
+        </Button>
       </div>
     </div>
   );

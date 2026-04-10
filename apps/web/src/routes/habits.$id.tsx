@@ -5,9 +5,10 @@ import { EditHabitForm } from '../components/edit-habit-form';
 import { IconChip } from '../components/icon-chip';
 import { MonthlyChart } from '../components/monthly-chart';
 import { StatCard } from '../components/stat-card';
+import { Card } from '../components/ui/card';
+import { Kicker } from '../components/ui/kicker';
 import { computeLongestStreak, computeStreak } from '../lib/habit-stats';
 import { completionsQuery, habitQuery } from '../lib/queries';
-import { CARD_CLASSES, MONO_LABEL_CLASSES } from '../lib/ui';
 
 export const Route = createFileRoute('/habits/$id')({
   component: HabitDetailPage,
@@ -38,37 +39,36 @@ function HabitDetailPage() {
     >
       <Link
         to="/"
-        className={`${MONO_LABEL_CLASSES} mb-8 inline-block transition-colors hover:text-[#f4efe2]`}
+        className="mb-8 inline-block font-mono text-[10px] tracking-[0.14em] text-ink-subtle uppercase transition-colors hover:text-foreground"
       >
         ← all habits
       </Link>
 
       <section className="animate-rise-in mb-10">
-        <div className="mb-[14px]">
+        <div className="mb-3.5">
           <IconChip icon={habit.icon} size="lg" />
         </div>
-        <h1 className="max-w-[760px] font-serif text-[56px] leading-[0.96] italic tracking-[-0.01em] text-[#f4efe2] sm:text-[72px]">
+        <h1 className="max-w-[760px] font-serif text-[56px] leading-[0.96] italic tracking-[-0.01em] text-foreground sm:text-7xl">
           {habit.name}
         </h1>
-        <div className="mt-[16px] h-[2px] w-[48px]" style={{ background: habit.color }} />
+        <div className="mt-4 h-0.5 w-12" style={{ background: habit.color }} />
         {habit.description && (
-          <p className={`mt-[16px] ${MONO_LABEL_CLASSES} text-[#8a8578]`}>{habit.description}</p>
+          <p className="mt-4 font-mono text-[10px] tracking-[0.14em] text-ink-muted uppercase">
+            {habit.description}
+          </p>
         )}
       </section>
 
-      <section
-        className={`${CARD_CLASSES} animate-rise-in px-[18px] pt-[16px] pb-[18px]`}
-        style={{ animationDelay: '60ms' }}
-      >
-        <div className="mb-[14px] flex items-baseline justify-between">
-          <h3 className={MONO_LABEL_CLASSES}>last 52 weeks</h3>
-          <span className={`${MONO_LABEL_CLASSES} text-[#4d4a42]`}>tap to toggle</span>
+      <Card className="animate-rise-in p-5" style={{ animationDelay: '60ms' }}>
+        <div className="mb-3.5 flex items-baseline justify-between">
+          <Kicker as="h3">last 52 weeks</Kicker>
+          <Kicker className="text-ink-faint">tap to toggle</Kicker>
         </div>
         <ContributionGrid habitId={habit.id} weeks={52} interactive />
-      </section>
+      </Card>
 
       <section
-        className="animate-rise-in mt-[12px] grid grid-cols-1 gap-[12px] sm:grid-cols-3"
+        className="animate-rise-in mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3"
         style={{ animationDelay: '120ms' }}
       >
         <StatCard label="current streak" value={currentStreak} unit="days" />
@@ -76,21 +76,19 @@ function HabitDetailPage() {
         <StatCard label="total" value={total} unit="days" />
       </section>
 
-      <section
-        className={`${CARD_CLASSES} animate-rise-in mt-[12px] px-[18px] pt-[16px] pb-[18px]`}
-        style={{ animationDelay: '180ms' }}
-      >
-        <h3 className={`mb-[22px] ${MONO_LABEL_CLASSES}`}>completions / month</h3>
+      <Card className="animate-rise-in mt-3 p-5" style={{ animationDelay: '180ms' }}>
+        <Kicker as="h3" className="mb-5 block">
+          completions / month
+        </Kicker>
         <MonthlyChart dates={dates} color={habit.color} />
-      </section>
+      </Card>
 
-      <section
-        className={`${CARD_CLASSES} animate-rise-in mt-[12px] px-[18px] pt-[16px] pb-[18px]`}
-        style={{ animationDelay: '240ms' }}
-      >
-        <h3 className={`mb-[16px] ${MONO_LABEL_CLASSES}`}>settings</h3>
+      <Card className="animate-rise-in mt-3 p-5" style={{ animationDelay: '240ms' }}>
+        <Kicker as="h3" className="mb-4 block">
+          settings
+        </Kicker>
         <EditHabitForm habit={habit} />
-      </section>
+      </Card>
     </main>
   );
 }

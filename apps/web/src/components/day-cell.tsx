@@ -8,7 +8,7 @@ type Props = {
 };
 
 const SWATCH_CLASSES =
-  'block h-full w-full rounded-[2px] bg-[color-mix(in_oklab,var(--habit-color)_16%,#0a0908)] transition-[background-color,transform] duration-150 data-[done=true]:bg-[var(--habit-color)] data-[future=true]:bg-[color-mix(in_oklab,var(--habit-color)_5%,#0a0908)] data-[today=true]:shadow-[inset_0_0_0_1px_rgba(244,239,226,0.6)] data-[today=true]:data-[done=true]:shadow-[inset_0_0_0_1px_rgba(10,9,8,0.7)]';
+  'block h-full w-full rounded-[2px] bg-[color-mix(in_oklab,var(--habit-color)_16%,var(--color-background))] transition-[background-color,transform] duration-150 data-[done=true]:bg-[var(--habit-color)] data-[future=true]:bg-[color-mix(in_oklab,var(--habit-color)_5%,var(--color-background))] data-[today=true]:shadow-[inset_0_0_0_1px_rgba(244,239,226,0.6)] data-[today=true]:data-[done=true]:shadow-[inset_0_0_0_1px_rgba(10,9,8,0.7)]';
 
 export function DayCell({ cell, isDone, interactive, onToggle }: Props) {
   const swatch = (

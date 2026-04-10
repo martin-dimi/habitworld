@@ -19,7 +19,7 @@ export function ContributionGrid({ habitId, weeks = 45, interactive = false }: P
 
   return (
     <div
-      className="grid w-full grid-flow-col grid-rows-[repeat(7,auto)] gap-[2px]"
+      className="grid w-full grid-flow-col grid-rows-[repeat(7,auto)] gap-0.5"
       style={{ gridTemplateColumns: `repeat(${weeks}, minmax(0, 1fr))` }}
     >
       {cells.map((cell) => (
