@@ -1,0 +1,21 @@
+{
+  "name": "habitworld",
+  "private": true,
+  "version": "0.0.0",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev:api": "bun --cwd apps/api dev",
+    "dev:web": "bun --cwd apps/web dev",
+    "dev:mobile": "bun --cwd apps/mobile start",
+    "lint": "biome check .",
+    "format": "biome format --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "typescript": "^5.6.3"
+  },
+  "trustedDependencies": [
+    "@biomejs/biome",
+    "better-sqlite3"
+  ]
+}
