@@ -19,30 +19,27 @@ const shortDate = () =>
     .toLowerCase();
 
 export function AppHeader() {
-  const doy = dayOfYear();
-  const message = getWelcomeMessage(doy);
+  const message = getWelcomeMessage();
 
   return (
-    <header className="mx-auto w-full max-w-[1200px] px-6 pt-16 pb-12">
-      <div className="flex flex-col items-start gap-10 sm:flex-row sm:items-end sm:justify-between sm:gap-16">
-        <div>
+    <header className="mx-auto w-full max-w-[1200px] px-6 pt-10 pb-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+        <div className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:gap-4">
           <Link
             to="/"
             aria-label="HabitWorld home"
-            className="block font-serif text-6xl leading-[0.88] italic tracking-[-0.01em] text-foreground transition-colors hover:text-white sm:text-7xl"
+            className="font-serif text-2xl italic leading-none tracking-[-0.01em] text-foreground transition-colors hover:text-white sm:text-3xl"
           >
             habit<span className="text-violet-400">world</span>
           </Link>
-          <Kicker className="mt-5 block">
-            {shortDate()} · day {doy} / {totalDays()}
+          <Kicker>
+            {shortDate()} · day {dayOfYear()} / {totalDays()}
           </Kicker>
         </div>
 
-        <blockquote className="max-w-[340px] sm:text-right">
-          <p className="font-serif text-[22px] leading-[1.25] italic text-ink-muted sm:text-2xl">
-            “{message}”
-          </p>
-        </blockquote>
+        <p className="font-serif text-xl leading-tight italic text-ink-muted sm:text-2xl">
+          {message}
+        </p>
       </div>
     </header>
   );
