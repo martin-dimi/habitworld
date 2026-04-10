@@ -37,7 +37,7 @@ export function HabitCard({ habit, index }: Props) {
 
   return (
     <article
-      className="habit-card rise-in"
+      className="animate-rise-in rounded-[22px] border border-white/[0.04] bg-[#101013] px-[18px] pt-[18px] pb-4 transition-[background-color,border-color] duration-200 hover:border-white/[0.07] hover:bg-[#14141a]"
       style={
         {
           ['--habit-color' as string]: habit.color,
@@ -46,7 +46,9 @@ export function HabitCard({ habit, index }: Props) {
       }
     >
       <header className="mb-4 flex items-center gap-3">
-        <div className="icon-chip">{habit.icon ?? '·'}</div>
+        <div className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl border border-white/[0.06] bg-white/[0.04] text-[22px] leading-none">
+          {habit.icon ?? '·'}
+        </div>
         <div className="min-w-0 flex-1">
           <h2 className="truncate text-[15px] font-semibold leading-tight text-zinc-50">
             {habit.name}
@@ -60,9 +62,9 @@ export function HabitCard({ habit, index }: Props) {
         <button
           type="button"
           onClick={() => toggleToday.mutate()}
-          className="today-btn"
           data-done={isDoneToday ? 'true' : 'false'}
           aria-label={isDoneToday ? 'Mark as not done today' : 'Mark as done today'}
+          className="flex h-[42px] w-[42px] shrink-0 cursor-pointer items-center justify-center rounded-xl border border-white/[0.07] bg-white/[0.04] text-white/30 transition-[background-color,color,border-color,transform,filter] duration-200 hover:border-white/[0.11] hover:bg-white/[0.07] hover:text-white/55 active:scale-[0.94] data-[done=true]:border-transparent data-[done=true]:bg-[var(--habit-color)] data-[done=true]:text-white data-[done=true]:hover:bg-[var(--habit-color)] data-[done=true]:hover:brightness-110"
         >
           <Check size={18} strokeWidth={3} />
         </button>

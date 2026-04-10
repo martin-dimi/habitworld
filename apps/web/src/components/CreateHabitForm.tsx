@@ -13,6 +13,9 @@ const COLORS = [
   '#f59e0b',
 ];
 
+const FIELD =
+  'h-11 rounded-xl border border-white/[0.08] bg-white/[0.025] px-3.5 text-[14px] text-zinc-50 placeholder:text-zinc-600 outline-none transition-[background-color,border-color] duration-200 focus:border-white/[0.22] focus:bg-white/[0.04]';
+
 type Props = { onDone: () => void };
 
 export function CreateHabitForm({ onDone }: Props) {
@@ -42,32 +45,31 @@ export function CreateHabitForm({ onDone }: Props) {
         e.preventDefault();
         if (name.trim()) create.mutate();
       }}
-      className="habit-card rise-in flex flex-col gap-3"
-      style={{ ['--habit-color' as string]: color } as React.CSSProperties}
+      className="animate-rise-in flex flex-col gap-3 rounded-[22px] border border-white/[0.04] bg-[#101013] px-[18px] py-[18px]"
     >
-      <div className="relative z-10 grid grid-cols-[auto_1fr] gap-3">
+      <div className="grid grid-cols-[auto_1fr] gap-3">
         <input
           value={icon}
           onChange={(e) => setIcon(e.target.value)}
           placeholder="🌱"
           maxLength={2}
-          className="field !w-11 !px-0 text-center text-xl"
+          className={`${FIELD} !w-11 !px-0 text-center text-xl`}
         />
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="New habit..."
           autoFocus
-          className="field flex-1"
+          className={FIELD}
         />
       </div>
       <input
         value={description}
         onChange={(e) => setDescription(e.target.value)}
         placeholder="Description (optional)"
-        className="field relative z-10 !h-10 !text-[13px]"
+        className={`${FIELD} !h-10 !text-[13px]`}
       />
-      <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pt-1">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         <div className="flex gap-2">
           {COLORS.map((c) => (
             <button
@@ -75,7 +77,7 @@ export function CreateHabitForm({ onDone }: Props) {
               type="button"
               onClick={() => setColor(c)}
               aria-label={`Pick color ${c}`}
-              className="relative h-6 w-6 rounded-full transition"
+              className="h-6 w-6 cursor-pointer rounded-full transition-[outline,box-shadow]"
               style={{
                 background: c,
                 outline: color === c ? '2px solid #fff' : '2px solid transparent',
@@ -89,14 +91,14 @@ export function CreateHabitForm({ onDone }: Props) {
           <button
             type="button"
             onClick={onDone}
-            className="rounded-full px-4 py-2 text-[12px] font-medium text-zinc-500 transition hover:text-zinc-200"
+            className="cursor-pointer rounded-full px-4 py-2 text-[12px] font-medium text-zinc-500 transition-colors hover:text-zinc-200"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={!name.trim() || create.isPending}
-            className="rounded-full px-4 py-2 text-[12px] font-semibold text-zinc-950 transition disabled:cursor-not-allowed disabled:opacity-40"
+            className="cursor-pointer rounded-full px-4 py-2 text-[12px] font-semibold text-zinc-950 transition disabled:cursor-not-allowed disabled:opacity-40"
             style={{
               background: color,
               boxShadow: `0 0 24px ${color}60, 0 2px 8px rgba(0,0,0,0.4)`,

@@ -21,9 +21,9 @@ function HabitsPage() {
   return (
     <>
       <AppHeader />
-      <main className="page-wrap pb-24 pt-10">
+      <main className="mx-auto w-full max-w-[1200px] px-5 pt-10 pb-24">
         {active.length === 0 ? (
-          <div className="habit-card rise-in text-center text-[13px] text-zinc-500">
+          <div className="animate-rise-in rounded-[22px] border border-white/[0.04] bg-[#101013] px-6 py-10 text-center text-[13px] text-zinc-500">
             No habits yet. Tap the + button to create one.
           </div>
         ) : (
