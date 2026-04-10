@@ -1,0 +1,36 @@
+const MESSAGES = [
+  'small acts, compounding',
+  'consistency over intensity',
+  'the archive remembers',
+  'momentum is a slow fire',
+  'showing up is the ritual',
+  'patience is a practice',
+  'identity is a verb',
+  'the grid forgets nothing',
+  'progress is rarely loud',
+  'the long game is the only game',
+  'done is a form of perfect',
+  'the habit is the reward',
+  'small is unstoppable',
+  'every streak begins today',
+  'less heroism, more routine',
+  'you are writing a record',
+  'the quiet middle matters most',
+  'nothing trivial, if repeated',
+  "today is tomorrow's memory",
+  'the pattern over the peak',
+  'you become your defaults',
+  'showing up counts twice',
+  'slow growth, compounded',
+  'discipline is a form of freedom',
+  'every column is a chapter',
+  'what you repeat, you become',
+  'the calendar keeps the score',
+  'a year is built in days',
+  'tending the small fire',
+  'the work is the way',
+] as const;
+
+export function getWelcomeMessage(dayOfYear: number): string {
+  return MESSAGES[dayOfYear % MESSAGES.length] ?? MESSAGES[0];
+}
