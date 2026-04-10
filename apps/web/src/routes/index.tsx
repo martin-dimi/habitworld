@@ -1,40 +1,81 @@
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
-import { HabitGrid } from '../components/HabitGrid';
-import { api } from '../lib/api';
+import { AppHeader } from '../components/AppHeader';
+import { HabitCard } from '../components/HabitCard';
+import { completionsQuery, habitsQuery } from '../lib/queries';
 
-export const Route = createFileRoute('/')({ component: HabitsPage });
+export const Route = createFileRoute('/')({
+  component: HabitsPage,
+  loader: async ({ context }) => {
+    const habits = await context.queryClient.ensureQueryData(habitsQuery());
+    await Promise.all(
+      habits.map((h) => context.queryClient.ensureQueryData(completionsQuery(h.id))),
+    );
+  },
+});
+
+const greeting = () => {
+  const h = new Date().getHours();
+  if (h < 5) return 'Night owl';
+  if (h < 12) return 'Good morning';
+  if (h < 17) return 'Good afternoon';
+  if (h < 21) return 'Good evening';
+  return 'Good night';
+};
 
 function HabitsPage() {
-  const { data: habits, isPending, error } = useQuery({
-    queryKey: ['habits'],
-    queryFn: api.listHabits,
-  });
+  const { data: habits, isPending } = useQuery(habitsQuery());
+  const active = habits?.filter((h) => !h.archivedAt) ?? [];
 
   return (
-    <main className="page-wrap px-4 pb-8 pt-14">
-      <section className="island-shell rise-in relative overflow-hidden rounded-[2rem] px-6 py-10 sm:px-10 sm:py-14">
-        <p className="island-kicker mb-3">HabitWorld</p>
-        <h1 className="display-title mb-5 max-w-3xl text-4xl leading-[1.02] font-bold tracking-tight text-[var(--sea-ink)] sm:text-6xl">
-          Build your habits, one day at a time.
-        </h1>
-        <p className="mb-8 max-w-2xl text-base text-[var(--sea-ink-soft)] sm:text-lg">
-          Track daily habits with a visual grid. Your AI can log them for you via MCP.
-        </p>
-      </section>
-
-      <section className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {isPending && <p className="text-sm opacity-60">Loading habits...</p>}
-        {error && <p className="text-sm text-red-500">Failed to load habits.</p>}
-        {habits?.length === 0 && (
-          <p className="text-sm opacity-60">
-            No habits yet. Create one via the API or ask Claude through MCP.
+    <>
+      <AppHeader />
+      <main className="page-wrap pb-28 pt-16">
+        <section className="rise-in mb-12 max-w-3xl">
+          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-500">
+            {greeting()}
           </p>
+          <h1 className="text-[44px] font-extrabold leading-[1.02] tracking-[-0.03em] text-zinc-50 sm:text-[64px]">
+            Small steps,
+            <br />
+            <span className="wordmark-grad">big worlds.</span>
+          </h1>
+          <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-zinc-500">
+            A calm place to build habits. Track them with a visual grid, or let your AI
+            log them for you through MCP.
+          </p>
+        </section>
+
+        {isPending && (
+          <div className="grid gap-5 md:grid-cols-2">
+            {[0, 1, 2, 3].map((i) => (
+              <div
+                key={i}
+                className="shimmer rise-in h-[260px] rounded-[18px]"
+                style={{ animationDelay: `${i * 60}ms` }}
+              />
+            ))}
+          </div>
         )}
-        {habits?.map((habit) => (
-          <HabitGrid key={habit.id} habit={habit} />
-        ))}
-      </section>
-    </main>
+
+        {!isPending && active.length === 0 && (
+          <div className="habit-card rise-in text-center text-[14px] text-zinc-500">
+            No habits yet. Hit{' '}
+            <kbd className="mx-1 rounded bg-white/10 px-1.5 py-0.5 text-[11px] text-zinc-300">
+              + New habit
+            </kbd>{' '}
+            to start your first one.
+          </div>
+        )}
+
+        {!isPending && active.length > 0 && (
+          <div className="grid gap-5 md:grid-cols-2">
+            {active.map((habit, i) => (
+              <HabitCard key={habit.id} habit={habit} index={i} />
+            ))}
+          </div>
+        )}
+      </main>
+    </>
   );
 }

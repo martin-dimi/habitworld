@@ -13,10 +13,11 @@ Cross-platform habit tracker with an MCP server, so AI agents can track your hab
 
 ```sh
 bun install
-bun --cwd apps/api db:push   # create SQLite db
-bun run dev:api              # http://localhost:3001
-bun run dev:web              # http://localhost:3000
-bun run dev:mobile           # Expo
+bun --cwd apps/api db:migrate   # create SQLite tables
+bun --cwd apps/api seed         # optional: seed 6 example habits with 90 days of history
+bun run dev:api                 # http://localhost:3001
+bun run dev:web                 # http://localhost:3000
+bun run dev:mobile              # Expo
 ```
 
 ## MCP

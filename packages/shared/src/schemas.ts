@@ -10,8 +10,8 @@ export const habitSchema = z.object({
   description: z.string().max(500).nullable(),
   color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
   icon: z.string().nullable(),
-  createdAt: z.number(),
-  archivedAt: z.number().nullable(),
+  createdAt: z.string(),
+  archivedAt: z.string().nullable(),
 });
 
 export const createHabitSchema = z.object({
@@ -30,7 +30,7 @@ export const completionSchema = z.object({
   id: z.string(),
   habitId: z.string(),
   date: isoDate,
-  createdAt: z.number(),
+  createdAt: z.string(),
 });
 
 export const toggleCompletionSchema = z.object({
