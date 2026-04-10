@@ -8,6 +8,12 @@ export const habitsQuery = () =>
     queryFn: api.listHabits,
   });
 
+export const habitQuery = (id: string) =>
+  queryOptions<Habit>({
+    queryKey: ['habit', id],
+    queryFn: () => api.getHabit(id),
+  });
+
 export const completionsQuery = (habitId: string) =>
   queryOptions({
     queryKey: ['completions', habitId],

@@ -3,12 +3,22 @@ import { api } from '../lib/api';
 import { buildCalendar } from '../lib/date';
 import { completionsQuery } from '../lib/queries';
 
-const WEEKS = 45;
-
 type CompletionRow = { id: string; habitId: string; date: string };
-type Props = { habitId: string };
 
-export function ContributionGrid({ habitId }: Props) {
+type Props = {
+  habitId: string;
+  weeks?: number;
+  interactive?: boolean;
+};
+
+const CELL_CLS =
+  'block h-full w-full rounded-[2px] bg-[color-mix(in_oklab,var(--habit-color)_16%,#0a0908)] transition-[background-color,transform] duration-150 data-[done=true]:bg-[var(--habit-color)] data-[future=true]:bg-[color-mix(in_oklab,var(--habit-color)_5%,#0a0908)] data-[today=true]:shadow-[inset_0_0_0_1px_rgba(244,239,226,0.6)] data-[today=true]:data-[done=true]:shadow-[inset_0_0_0_1px_rgba(10,9,8,0.7)]';
+
+export function ContributionGrid({
+  habitId,
+  weeks = 45,
+  interactive = false,
+}: Props) {
   const qc = useQueryClient();
   const { data: completions } = useQuery(completionsQuery(habitId));
 
@@ -30,28 +40,53 @@ export function ContributionGrid({ habitId }: Props) {
   });
 
   const done = new Set(completions?.map((c) => c.date) ?? []);
-  const cells = buildCalendar(WEEKS).flat();
+  const cells = buildCalendar(weeks).flat();
 
   return (
-    <div className="grid w-full grid-flow-col grid-cols-[repeat(45,minmax(0,1fr))] grid-rows-[repeat(7,auto)] gap-[2px]">
+    <div
+      className="grid w-full grid-flow-col grid-rows-[repeat(7,auto)] gap-[2px]"
+      style={{ gridTemplateColumns: `repeat(${weeks}, minmax(0, 1fr))` }}
+    >
       {cells.map((cell) => {
         const isDone = done.has(cell.date);
+        const inner = (
+          <span
+            data-done={isDone ? 'true' : undefined}
+            data-future={cell.isFuture ? 'true' : undefined}
+            data-today={cell.isToday ? 'true' : undefined}
+            className={
+              interactive
+                ? `${CELL_CLS} group-hover:scale-[1.4] group-disabled:scale-100`
+                : CELL_CLS
+            }
+          />
+        );
+        if (!interactive) {
+          return (
+            <div
+              key={cell.date}
+              className="block aspect-square w-full"
+              title={cell.date}
+            >
+              {inner}
+            </div>
+          );
+        }
         return (
           <button
             key={cell.date}
             type="button"
             disabled={cell.isFuture}
-            onClick={() => toggle.mutate(cell.date)}
+            onClick={(e) => {
+              e.stopPropagation();
+              e.preventDefault();
+              toggle.mutate(cell.date);
+            }}
             aria-label={cell.date}
             title={cell.date}
             className="group m-0 block aspect-square w-full cursor-pointer border-0 bg-transparent p-0 disabled:cursor-default"
           >
-            <span
-              data-done={isDone ? 'true' : undefined}
-              data-future={cell.isFuture ? 'true' : undefined}
-              data-today={cell.isToday ? 'true' : undefined}
-              className="block h-full w-full rounded-[2px] bg-[color-mix(in_oklab,var(--habit-color)_16%,#0a0908)] transition-[background-color,transform] duration-150 group-hover:scale-[1.4] group-disabled:scale-100 data-[done=true]:bg-[var(--habit-color)] data-[future=true]:bg-[color-mix(in_oklab,var(--habit-color)_5%,#0a0908)] data-[today=true]:shadow-[inset_0_0_0_1px_rgba(244,239,226,0.6)] data-[today=true]:data-[done=true]:shadow-[inset_0_0_0_1px_rgba(10,9,8,0.7)]"
-            />
+            {inner}
           </button>
         );
       })}

@@ -1,17 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { api } from '../lib/api';
-
-const COLORS = [
-  '#f59e0b',
-  '#ef4444',
-  '#ec4899',
-  '#8b5cf6',
-  '#3b82f6',
-  '#06b6d4',
-  '#14b8a6',
-  '#22c55e',
-];
+import { HABIT_COLORS } from '../lib/colors';
 
 const FIELD =
   'h-10 rounded-[9px] border border-[#1f1d18] bg-[#0d0c0b] px-[12px] text-[13px] text-[#f4efe2] placeholder:text-[#4d4a42] outline-none transition-colors duration-200 focus:border-[#3a3630] focus:bg-[#15130f]';
@@ -22,7 +12,7 @@ export function CreateHabitForm({ onDone }: Props) {
   const qc = useQueryClient();
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
-  const [color, setColor] = useState<string>(COLORS[3]!);
+  const [color, setColor] = useState<string>(HABIT_COLORS[3]);
   const [icon, setIcon] = useState('');
 
   const create = useMutation({
@@ -78,7 +68,7 @@ export function CreateHabitForm({ onDone }: Props) {
       />
       <div className="mt-[2px] flex flex-wrap items-center justify-between gap-3">
         <div className="flex gap-[7px]">
-          {COLORS.map((c) => (
+          {HABIT_COLORS.map((c) => (
             <button
               key={c}
               type="button"

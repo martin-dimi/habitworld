@@ -1,25 +1,15 @@
 import type { Habit } from '@habitworld/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { Link } from '@tanstack/react-router';
 import { Check } from 'lucide-react';
 import { api } from '../lib/api';
-import { isoDate, todayIso } from '../lib/date';
+import { todayIso } from '../lib/date';
+import { computeStreak } from '../lib/habit-stats';
 import { completionsQuery } from '../lib/queries';
 import { ContributionGrid } from './ContributionGrid';
 
 type Props = { habit: Habit; index: number };
 type CompletionRow = { id: string; habitId: string; date: string };
-
-function computeStreak(dates: Set<string>): number {
-  let streak = 0;
-  const d = new Date();
-  d.setHours(0, 0, 0, 0);
-  if (!dates.has(isoDate(d))) d.setDate(d.getDate() - 1);
-  while (dates.has(isoDate(d))) {
-    streak++;
-    d.setDate(d.getDate() - 1);
-  }
-  return streak;
-}
 
 export function HabitCard({ habit, index }: Props) {
   const qc = useQueryClient();
@@ -51,7 +41,7 @@ export function HabitCard({ habit, index }: Props) {
 
   return (
     <article
-      className="animate-rise-in rounded-[14px] border border-[#1a1814] bg-[#111110] px-[14px] pt-[12px] pb-[12px] transition-colors duration-200 hover:border-[#24211b]"
+      className="group animate-rise-in relative rounded-[14px] border border-[#1a1814] bg-[#111110] px-[14px] pt-[12px] pb-[12px] transition-colors duration-200 hover:border-[#26231d]"
       style={
         {
           ['--habit-color' as string]: habit.color,
@@ -59,6 +49,13 @@ export function HabitCard({ habit, index }: Props) {
         } as React.CSSProperties
       }
     >
+      <Link
+        to="/habits/$id"
+        params={{ id: habit.id }}
+        aria-label={`View ${habit.name}`}
+        className="absolute inset-0 z-10 rounded-[14px]"
+      />
+
       <header className="mb-[10px] flex items-center gap-[10px]">
         <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] border border-[#1f1d18] bg-[#0e0d0c] text-[16px] leading-none">
           {habit.icon ?? '·'}
@@ -83,15 +80,19 @@ export function HabitCard({ habit, index }: Props) {
         </div>
         <button
           type="button"
-          onClick={() => toggleToday.mutate()}
+          onClick={(e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            toggleToday.mutate();
+          }}
           data-done={isDoneToday ? 'true' : 'false'}
           aria-label={isDoneToday ? 'Mark as not done today' : 'Mark as done today'}
-          className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[9px] border border-[#1f1d18] bg-transparent text-[#3d3a32] transition-all duration-200 hover:border-[#2d2a23] hover:text-[#8a8578] active:scale-95 data-[done=true]:border-transparent data-[done=true]:bg-[var(--habit-color)] data-[done=true]:text-black data-[done=true]:hover:brightness-110"
+          className="relative z-20 flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[9px] border border-[#1f1d18] bg-transparent text-[#3d3a32] transition-all duration-200 hover:border-[#2d2a23] hover:text-[#8a8578] active:scale-95 data-[done=true]:border-transparent data-[done=true]:bg-[var(--habit-color)] data-[done=true]:text-black data-[done=true]:hover:brightness-110"
         >
           <Check size={14} strokeWidth={3} />
         </button>
       </header>
-      <ContributionGrid habitId={habit.id} />
+      <ContributionGrid habitId={habit.id} weeks={45} interactive={false} />
     </article>
   );
 }
